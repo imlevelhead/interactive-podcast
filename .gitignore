@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+.env.local
+data/episodes/*
+!data/episodes/.gitkeep
+*.tsbuildinfo
+.DS_Store
