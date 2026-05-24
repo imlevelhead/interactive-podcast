@@ -274,7 +274,7 @@ export function Player({ episodeId, onChange }: { episodeId: string; onChange?: 
             setMeta({ ...meta, durationSec: e.currentTarget.duration });
           }
         }}
-        preload="metadata"
+        preload="none"
         className="hidden"
       />
     </div>
