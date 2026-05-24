@@ -29,11 +29,6 @@ function HomeInner() {
     router.replace(`/?${sp.toString()}`);
   }, [params, router]);
 
-  const onSelectFromLibrary = (id: string) => {
-    setPendingFile(null);
-    setPostUploadId(null);
-    setUrlId(id);
-  };
   const onNewUpload = () => {
     setPendingFile(null);
     setPostUploadId(null);
@@ -44,7 +39,6 @@ function HomeInner() {
     <div className="flex min-h-screen">
       <Sidebar
         activeId={episodeId}
-        onSelect={onSelectFromLibrary}
         onNewUpload={onNewUpload}
         refreshKey={libRefresh}
       />
@@ -94,6 +88,7 @@ function HomeInner() {
 
         {step === "play" && episodeId && (
           <Player
+            key={episodeId}
             episodeId={episodeId}
             onChange={() => setLibRefresh((n) => n + 1)}
           />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export type LibraryItem = {
   id: string;
@@ -14,12 +15,10 @@ export type LibraryItem = {
 
 export function Sidebar({
   activeId,
-  onSelect,
   onNewUpload,
   refreshKey,
 }: {
   activeId: string | null;
-  onSelect: (id: string) => void;
   onNewUpload: () => void;
   refreshKey: number;
 }) {
@@ -62,10 +61,10 @@ export function Sidebar({
           const active = item.id === activeId;
           const display = (item.filename ?? "").replace(/\.mp3$/i, "");
           return (
-            <button
+            <Link
               key={item.id}
-              onClick={() => onSelect(item.id)}
-              className={`text-left px-3 py-3 rounded-md border-l-2 transition-colors ${
+              href={`/?id=${item.id}`}
+              className={`block text-left px-3 py-3 rounded-md border-l-2 transition-colors ${
                 active
                   ? "border-[var(--color-orange)] bg-[var(--color-orange)]/5"
                   : "border-transparent hover:bg-black/5"
@@ -89,7 +88,7 @@ export function Sidebar({
               <div className="label mt-1 ml-7 opacity-60">
                 {relativeDay(item.createdAt)}
               </div>
-            </button>
+            </Link>
           );
         })}
       </div>
