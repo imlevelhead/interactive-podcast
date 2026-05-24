@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { computePeaks, encodeWav } from "@/lib/wav";
+import { fmtSeconds } from "@/lib/time";
 
 const MIN_LEN = 10;
 const MAX_LEN = 15;
@@ -129,7 +130,7 @@ export function ClipSelector({
             Find a spot where the host is talking clearly
           </h2>
         </div>
-        <div className="label">{fmt(start)} → {fmt(end)} ({len.toFixed(1)}s)</div>
+        <div className="label">{fmtSeconds(start)} → {fmtSeconds(end)} ({len.toFixed(1)}s)</div>
       </div>
 
       <canvas
@@ -170,8 +171,3 @@ export function ClipSelector({
   );
 }
 
-function fmt(s: number) {
-  const m = Math.floor(s / 60);
-  const r = Math.floor(s % 60);
-  return `${m}:${String(r).padStart(2, "0")}`;
-}

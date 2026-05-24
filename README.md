@@ -26,12 +26,17 @@ npm run dev
 
 Open http://localhost:3000.
 
+### Requirements
+
+- **ElevenLabs paid plan (Starter or higher).** Instant Voice Cloning is not available on the free tier — `/v1/voices/add` returns `paid_plan_required`. The Starter plan ($5/mo at time of writing) is enough.
+- **OpenAI API access** for Whisper, chat, and embeddings.
+
 ### Environment
 
 | Variable | Purpose |
 |---|---|
 | `OPENAI_API_KEY` | Whisper transcription, GPT chat, embeddings |
-| `ELEVENLABS_API_KEY` | Instant Voice Clone + TTS with request stitching |
+| `ELEVENLABS_API_KEY` | Instant Voice Clone + TTS with request stitching. Requires a paid ElevenLabs plan. |
 | `OPENAI_CHAT_MODEL` | Optional. Defaults to `gpt-5`; falls back to `gpt-4o` if the model isn't accessible |
 
 ## Pipeline

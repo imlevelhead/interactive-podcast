@@ -1,9 +1,16 @@
-import OpenAI from "openai";
+import OpenAI, { toFile } from "openai";
 import { createReadStream } from "node:fs";
+import { basename } from "node:path";
 
 let _client: OpenAI | null = null;
 function client() {
-  if (!_client) _client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  if (!_client) {
+    _client = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+      maxRetries: 3,
+      timeout: 10 * 60 * 1000,
+    });
+  }
   return _client;
 }
 
@@ -23,8 +30,9 @@ export async function transcribeFile(filePath: string): Promise<{
   text: string;
   segments: WhisperSegment[];
 }> {
+  const file = await toFile(createReadStream(filePath), basename(filePath));
   const res = await client().audio.transcriptions.create({
-    file: createReadStream(filePath) as unknown as File,
+    file,
     model: "whisper-1",
     response_format: "verbose_json",
     timestamp_granularities: ["segment"],

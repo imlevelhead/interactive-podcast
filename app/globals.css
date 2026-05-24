@@ -33,6 +33,24 @@ html, body {
   background: rgba(255, 255, 255, 0.35);
 }
 
+.bracket {
+  position: relative;
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.bracket > .corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-orange);
+  border-style: solid;
+  pointer-events: none;
+}
+.bracket > .corner.tl { top: 0; left: 0;     border-width: 1.5px 0 0 1.5px; }
+.bracket > .corner.tr { top: 0; right: 0;    border-width: 1.5px 1.5px 0 0; }
+.bracket > .corner.bl { bottom: 0; left: 0;  border-width: 0 0 1.5px 1.5px; }
+.bracket > .corner.br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
 button.primary {
   background: var(--color-ink);
   color: var(--color-cream);
@@ -54,3 +72,70 @@ button.ghost {
   letter-spacing: 0.08em;
   font-size: 11px;
 }
+
+.transport-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--color-ink);
+  opacity: 0.8;
+}
+.transport-btn:hover { opacity: 1; }
+.transport-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.transport-btn.play {
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 4px;
+  background: transparent;
+}
+
+.ask-input {
+  background: transparent;
+  border: 0;
+  outline: none;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-ink);
+  letter-spacing: 0.02em;
+}
+.ask-input::placeholder { color: var(--color-ink-2); opacity: 0.55; }
+
+.ask-btn {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 11px;
+  color: var(--color-orange);
+  padding: 8px 18px;
+  border-left: 1px solid rgba(0,0,0,0.08);
+}
+.ask-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border: 1px solid var(--color-ink-2);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.5);
+  color: var(--color-ink-2);
+}
+
+.mic-tile {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--color-ink-2);
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--color-ink);
+}
+.mic-tile.live { background: var(--color-orange); color: var(--color-cream); border-color: var(--color-orange); }

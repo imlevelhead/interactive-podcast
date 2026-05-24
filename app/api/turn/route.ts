@@ -38,17 +38,27 @@ export async function POST(req: NextRequest) {
   const id = form.get("id");
   const currentTime = Number(form.get("currentTime"));
   const userAudio = form.get("audio");
+  const typedQuestion = form.get("question");
 
-  if (typeof id !== "string" || !(userAudio instanceof File)) {
-    return NextResponse.json({ error: "missing id or audio" }, { status: 400 });
+  if (typeof id !== "string") {
+    return NextResponse.json({ error: "missing id" }, { status: 400 });
+  }
+  if (!(userAudio instanceof File) && typeof typedQuestion !== "string") {
+    return NextResponse.json({ error: "provide audio or question" }, { status: 400 });
   }
 
   const meta = await readMeta(id);
   if (!meta.voiceId) return NextResponse.json({ error: "no voiceId" }, { status: 400 });
   if (!meta.transcript) return NextResponse.json({ error: "no transcript" }, { status: 400 });
 
-  const userBuf = Buffer.from(await userAudio.arrayBuffer());
-  const question = await transcribeBuffer(userBuf, userAudio.name || "user.webm");
+  let question: string;
+  if (userAudio instanceof File) {
+    const userBuf = Buffer.from(await userAudio.arrayBuffer());
+    question = await transcribeBuffer(userBuf, userAudio.name || "user.webm");
+  } else {
+    question = String(typedQuestion).trim();
+    if (!question) return NextResponse.json({ error: "empty question" }, { status: 400 });
+  }
 
   const segments = meta.transcript.segments;
   const curIdx = findCurrentSegmentIndex(segments, currentTime);
